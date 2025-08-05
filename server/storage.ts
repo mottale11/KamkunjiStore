@@ -35,8 +35,7 @@ export interface IStorage {
   
   // Admin operations
   getAdminByEmail(email: string): Promise<AdminUser | undefined>;
-  createAdmin(admin: InsertAdminUser): Promise<AdminUser>;
-  verifyAdminPassword(email: string, password: string): Promise<AdminUser | null>;
+  verifyAdminPassword(email: string, password: string): Promise<AdminUser | undefined>;
   
   // Category operations
   getAllCategories(): Promise<Category[]>;
@@ -348,6 +347,20 @@ export class DatabaseStorage implements IStorage {
     const pendingSubmissions = await db.$count(itemSubmissions, eq(itemSubmissions.status, "pending"));
     
     return { totalSubmissions, pendingSubmissions };
+  }
+
+  // Admin operations
+  async getAdminByEmail(email: string): Promise<AdminUser | undefined> {
+    const [admin] = await db.select().from(adminUsers).where(eq(adminUsers.email, email));
+    return admin;
+  }
+
+  async verifyAdminPassword(email: string, password: string): Promise<AdminUser | undefined> {
+    const admin = await this.getAdminByEmail(email);
+    if (!admin) return undefined;
+    
+    const isValid = await bcrypt.compare(password, admin.password);
+    return isValid ? admin : undefined;
   }
 }
 
