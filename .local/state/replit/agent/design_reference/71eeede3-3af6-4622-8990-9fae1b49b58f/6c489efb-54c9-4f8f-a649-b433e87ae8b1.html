@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kamkunji Ndogo - Second-Hand Marketplace</title>
+    <meta name="description" content="Buy and sell quality second-hand items at Kamkunji Ndogo. Electronics, fashion, furniture and more. Best deals on pre-owned goods.">
+    <meta name="keywords" content="second-hand, marketplace, electronics, fashion, furniture, used items, Kenya">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#059669',
+                        secondary: '#DC2626',
+                        accent: '#F59E0B',
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="font-inter bg-gray-50">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-xl font-bold text-primary">Kamkunji Ndogo</h1>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-gray-700 hover:text-primary transition">Home</a>
+                    <a href="#" class="text-gray-700 hover:text-primary transition">Categories</a>
+                    <a href="#" class="text-gray-700 hover:text-primary transition">Sell Item</a>
+                    <a href="#" class="text-gray-700 hover:text-primary transition">Contact</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button onclick="showCart()" class="relative p-2 text-gray-700 hover:text-primary transition">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span class="absolute -top-1 -right-1 bg-secondary text-white text-xs rounded-full h-5 w-5 flex items-center justify-center" data-bind="cart.itemCount">3</span>
+                    </button>
+                    <button onclick="showAuth('login')" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition">Login</button>
+                    <button onclick="showAdminLogin()" class="text-sm text-gray-500 hover:text-gray-700">Admin</button>
+                </div>
+                
+                <button class="md:hidden p-2" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-xl text-gray-700"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-2 space-y-2">
+                <a href="#" class="block py-2 text-gray-700">Home</a>
+                <a href="#" class="block py-2 text-gray-700">Categories</a>
+                <a href="#" class="block py-2 text-gray-700">Sell Item</a>
+                <a href="#" class="block py-2 text-gray-700">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div id="mainContent">
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-r from-primary to-emerald-700 text-white py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6">Find Quality Second-Hand Items</h2>
+                <p class="text-xl mb-8 opacity-90">Discover amazing deals on electronics, fashion, furniture and more</p>
+                
+                <!-- Search Bar -->
+                <div class="max-w-2xl mx-auto bg-white rounded-lg p-2 shadow-lg">
+                    <div class="flex flex-col md:flex-row gap-2">
+                        <input type="text" placeholder="Search for items..." class="flex-1 px-4 py-3 text-gray-700 rounded-lg border-0 focus:ring-2 focus:ring-primary">
+                        <select class="px-4 py-3 text-gray-700 rounded-lg border-0 focus:ring-2 focus:ring-primary">
+                            <option>All Categories</option>
+                            <option>Electronics</option>
+                            <option>Fashion</option>
+                            <option>Furniture</option>
+                            <option>Books</option>
+                            <option>Sports</option>
+                        </select>
+                        <button class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-primary/90 transition">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Grid -->
+        <section class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h3 class="text-3xl font-bold text-center mb-12 text-gray-900">Shop by Category</h3>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                    <!-- Electronics -->
+                    <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition p-6 text-center cursor-pointer">
+                        <!-- Electronics category with computers and phones -->
+                        <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" alt="Electronics category" class="w-16 h-16 mx-auto mb-4 rounded-lg object-cover">
+                        <h4 class="font-semibold text-gray-900 mb-2">Electronics</h4>
+                        <p class="text-sm text-gray-600" data-bind="categories.electronics.count">124 items</p>
+                    </div>
+                    
+                    <!-- Fashion -->
+                    <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition p-6 text-center cursor-pointer">
+                        <!-- Fashion category with clothing and accessories -->
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" alt="Fashion category" class="w-16 h-16 mx-auto mb-4 rounded-lg object-cover">
+                        <h4 class="font-semibold text-gray-900 mb-2">Fashion</h4>
+                        <p class="text-sm text-gray-600" data-bind="categories.fashion.count">89 items</p>
+                    </div>
+                    
+                    <!-- Furniture -->
+                    <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition p-6 text-center cursor-pointer">
+                        <!-- Modern home furniture and decor -->
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" alt="Furniture category" class="w-16 h-16 mx-auto mb-4 rounded-lg object-cover">
+                        <h4 class="font-semibold text-gray-900 mb-2">Furniture</h4>
+                        <p class="text-sm text-gray-600" data-bind="categories.furniture.count">56 items</p>
+                    </div>
+                    
+                    <!-- Books -->
+                    <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition p-6 text-center cursor-pointer">
+                        <!-- Stack of books for education and leisure -->
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" alt="Books category" class="w-16 h-16 mx-auto mb-4 rounded-lg object-cover">
+                        <h4 class="font-semibold text-gray-900 mb-2">Books</h4>
+                        <p class="text-sm text-gray-600" data-bind="categories.books.count">203 items</p>
+                    </div>
+                    
+                    <!-- Sports -->
+                    <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition p-6 text-center cursor-pointer">
+                        <!-- Sports equipment and gear -->
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" alt="Sports category" class="w-16 h-16 mx-auto mb-4 rounded-lg object-cover">
+                        <h4 class="font-semibold text-gray-900 mb-2">Sports</h4>
+                        <p class="text-sm text-gray-600" data-bind="categories.sports.count">42 items</p>
+                    </div>
+                    
+                    <!-- Home & Garden -->
+                    <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition p-6 text-center cursor-pointer">
+                        <!-- Home and garden tools and accessories -->
+                        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" alt="Home and Garden category" class="w-16 h-16 mx-auto mb-4 rounded-lg object-cover">
+                        <h4 class="font-semibold text-gray-900 mb-2">Home & Garden</h4>
+                        <p class="text-sm text-gray-600" data-bind="categories.home.count">78 items</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Deals -->
+        <section class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center mb-12">
+                    <h3 class="text-3xl font-bold text-gray-900">Featured Deals</h3>
+                    <a href="#" class="text-primary hover:text-primary/80 font-medium">View All</a>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Product Card 1 -->
+                    <div class="bg-white rounded-xl shadow-sm hover:shadow-lg transition border border-gray-100">
+                        <!-- High-quality smartphone in mint condition -->
+                        <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="iPhone 12 Pro in excellent condition" class="w-full h-48 object-cover rounded-t-xl">
+                        
+                        <div class="p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="bg-accent text-white text-xs px-2 py-1 rounded-full">Featured</span>
+                                <span class="text-green-600 text-sm font-medium" data-bind="product.stock">In Stock</span>
+                            </div>
+                            
+                            <h4 class="font-semibold text-gray-900 mb-2" data-bind="product.title">iPhone 12 Pro - 128GB</h4>
+                            <p class="text-gray-600 text-sm mb-3" data-bind="product.description">Excellent condition, includes original box and accessories</p>
+                            
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-2xl font-bold text-gray-900" data-bind="product.price">KSh 45,000</span>
+                                    <span class="text-gray-500 line-through text-sm" data-bind="product.originalPrice">KSh 65,000</span>
+                                </div>
+                                <div class="flex items-center text-yellow-400">
+                                    <i class="fas fa-star text-xs"></i>
+                                    <span class="text-gray-600 text-sm ml-1" data-bind="product.rating">4.8</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex space-x-2">
+                                <button onclick="addToCart(1)" class="flex-1 bg-primary text-white py-2 px-3 rounded-lg hover:bg-primary/90 transition text-sm">
+                                    <i class="fas fa-cart-plus mr-1"></i> Add to Cart
+                                </button>
+                                <button onclick="orderWhatsApp(1)" class="bg-green-500 text-white px-3 py-2 rounded-lg hover:bg-green-600 transition">
+                                    <i class="fab fa-whatsapp"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Card 2 -->
+                    <div class="bg-white rounded-xl shadow-sm hover:shadow-lg transition border border-gray-100">
+                        <!-- Vintage leather furniture piece -->
+                        <img src="https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Vintage leather armchair" class="w-full h-48 object-cover rounded-t-xl">
+                        
+                        <div class="p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="bg-gray-200 text-gray-700 text-xs px-2 py-1 rounded-full">Popular</span>
+                                <span class="text-green-600 text-sm font-medium" data-bind="product.stock">3 Left</span>
+                            </div>
+                            
+                            <h4 class="font-semibold text-gray-900 mb-2" data-bind="product.title">Vintage Leather Armchair</h4>
+                            <p class="text-gray-600 text-sm mb-3" data-bind="product.description">Classic design, genuine leather, perfect for living room</p>
+                            
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-2xl font-bold text-gray-900" data-bind="product.price">KSh 12,500</span>
+                                    <span class="text-gray-500 line-through text-sm" data-bind="product.originalPrice">KSh 18,000</span>
+                                </div>
+                                <div class="flex items-center text-yellow-400">
+                                    <i class="fas fa-star text-xs"></i>
+                                    <span class="text-gray-600 text-sm ml-1" data-bind="product.rating">4.6</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex space-x-2">
+                                <button onclick="addToCart(2)" class="flex-1 bg-primary text-white py-2 px-3 rounded-lg hover:bg-primary/90 transition text-sm">
+                                    <i class="fas fa-cart-plus mr-1"></i> Add to Cart
+                                </button>
+                                <button onclick="orderWhatsApp(2)" class="bg-green-500 text-white px-3 py-2 rounded-lg hover:bg-green-600 transition">
+                                    <i class="fab fa-whatsapp"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Card 3 -->
+                    <div class="bg-white rounded-xl shadow-sm hover:shadow-lg transition border border-gray-100">
+                        <!-- Designer handbag in great condition -->
+                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Designer handbag collection" class="w-full h-48 object-cover rounded-t-xl">
+                        
+                        <div class="p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="bg-secondary text-white text-xs px-2 py-1 rounded-full">Hot Deal</span>
+                                <span class="text-green-600 text-sm font-medium" data-bind="product.stock">Available</span>
+                            </div>
+                            
+                            <h4 class="font-semibold text-gray-900 mb-2" data-bind="product.title">Designer Handbag Collection</h4>
+                            <p class="text-gray-600 text-sm mb-3" data-bind="product.description">Authentic designer bags, various styles and colors</p>
+                            
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-2xl font-bold text-gray-900" data-bind="product.price">KSh 8,500</span>
+                                    <span class="text-gray-500 line-through text-sm" data-bind="product.originalPrice">KSh 15,000</span>
+                                </div>
+                                <div class="flex items-center text-yellow-400">
+                                    <i class="fas fa-star text-xs"></i>
+                                    <span class="text-gray-600 text-sm ml-1" data-bind="product.rating">4.9</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex space-x-2">
+                                <button onclick="addToCart(3)" class="flex-1 bg-primary text-white py-2 px-3 rounded-lg hover:bg-primary/90 transition text-sm">
+                                    <i class="fas fa-cart-plus mr-1"></i> Add to Cart
+                                </button>
+                                <button onclick="orderWhatsApp(3)" class="bg-green-500 text-white px-3 py-2 rounded-lg hover:bg-green-600 transition">
+                                    <i class="fab fa-whatsapp"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Card 4 -->
+                    <div class="bg-white rounded-xl shadow-sm hover:shadow-lg transition border border-gray-100">
+                        <!-- Professional gaming setup equipment -->
+                        <img src="https://images.unsplash.com/photo-1593640495253-23196b27a87f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Gaming setup with keyboard and mouse" class="w-full h-48 object-cover rounded-t-xl">
+                        
+                        <div class="p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="bg-blue-500 text-white text-xs px-2 py-1 rounded-full">Gaming</span>
+                                <span class="text-green-600 text-sm font-medium" data-bind="product.stock">In Stock</span>
+                            </div>
+                            
+                            <h4 class="font-semibold text-gray-900 mb-2" data-bind="product.title">Gaming Setup Bundle</h4>
+                            <p class="text-gray-600 text-sm mb-3" data-bind="product.description">Complete gaming peripherals: keyboard, mouse, headset</p>
+                            
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-2xl font-bold text-gray-900" data-bind="product.price">KSh 15,500</span>
+                                    <span class="text-gray-500 line-through text-sm" data-bind="product.originalPrice">KSh 22,000</span>
+                                </div>
+                                <div class="flex items-center text-yellow-400">
+                                    <i class="fas fa-star text-xs"></i>
+                                    <span class="text-gray-600 text-sm ml-1" data-bind="product.rating">4.7</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex space-x-2">
+                                <button onclick="addToCart(4)" class="flex-1 bg-primary text-white py-2 px-3 rounded-lg hover:bg-primary/90 transition text-sm">
+                                    <i class="fas fa-cart-plus mr-1"></i> Add to Cart
+                                </button>
+                                <button onclick="orderWhatsApp(4)" class="bg-green-500 text-white px-3 py-2 rounded-lg hover:bg-green-600 transition">
+                                    <i class="fab fa-whatsapp"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sell Your Item CTA -->
+        <section class="py-16 bg-gradient-to-r from-accent to-orange-500">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+                <h3 class="text-3xl font-bold mb-4">Got Items to Sell?</h3>
+                <p class="text-xl mb-8 opacity-90">Turn your unused items into cash. Submit your items and we'll help you sell them.</p>
+                <button onclick="showSellForm()" class="bg-white text-accent px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition text-lg">
+                    <i class="fas fa-plus mr-2"></i> Sell Your Item
+                </button>
+            </div>
+        </section>
+
+        <!-- Trust Indicators -->
+        <section class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="p-6">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-shield-alt text-2xl text-primary"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-900 mb-2">Secure Transactions</h4>
+                        <p class="text-gray-600">Safe and secure payment processing with buyer protection</p>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-shipping-fast text-2xl text-primary"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-900 mb-2">Fast Delivery</h4>
+                        <p class="text-gray-600">Quick and reliable delivery to your doorstep</p>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-headset text-2xl text-primary"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-900 mb-2">24/7 Support</h4>
+                        <p class="text-gray-600">Round-the-clock customer support via WhatsApp</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cartModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="p-6 border-b border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xl font-semibold text-gray-900">Shopping Cart</h3>
+                        <button onclick="hideCart()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <!-- Cart Items -->
+                    <div class="space-y-4 mb-6">
+                        <div class="flex items-center space-x-4 p-4 border border-gray-200 rounded-lg">
+                            <!-- Sample cart item with product image -->
+                            <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100" alt="iPhone 12 Pro" class="w-16 h-16 object-cover rounded-lg">
+                            <div class="flex-1">
+                                <h4 class="font-medium text-gray-900" data-bind="cartItem.title">iPhone 12 Pro - 128GB</h4>
+                                <p class="text-gray-600" data-bind="cartItem.price">KSh 45,000</p>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100">-</button>
+                                <span data-bind="cartItem.quantity">1</span>
+                                <button class="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100">+</button>
+                            </div>
+                            <button class="text-red-500 hover:text-red-700">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-gray-200 pt-4">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-lg font-semibold text-gray-900">Total:</span>
+                            <span class="text-xl font-bold text-primary" data-bind="cart.total">KSh 45,000</span>
+                        </div>
+                        <button onclick="showCheckout()" class="w-full bg-primary text-white py-3 rounded-lg hover:bg-primary/90 transition font-medium">
+                            Proceed to Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal (Login/Register) -->
+    <div id="authModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-xl max-w-md w-full">
+                <div class="p-6 border-b border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <h3 id="authTitle" class="text-xl font-semibold text-gray-900">Login</h3>
+                        <button onclick="hideAuth()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <form id="authForm">
+                        <div id="loginFields" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                <input type="email" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                                <input type="password" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                            </div>
+                        </div>
+                        
+                        <div id="registerFields" class="hidden space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                <input type="email" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                                <input type="tel" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                                <input type="password" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg hover:bg-primary/90 transition font-medium mt-6">
+                            <span id="authButtonText">Login</span>
+                        </button>
+                    </form>
+                    
+                    <div class="mt-4 text-center">
+                        <button onclick="toggleAuthMode()" class="text-primary hover:text-primary/80">
+                            <span id="authToggleText">Don't have an account? Register</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sell Item Form Modal -->
+    <div id="sellModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="p-6 border-b border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xl font-semibold text-gray-900">Sell Your Item</h3>
+                        <button onclick="hideSellForm()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <form id="sellForm">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Item Title *</label>
+                                <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Category *</label>
+                                <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                                    <option value="">Select Category</option>
+                                    <option>Electronics</option>
+                                    <option>Fashion</option>
+                                    <option>Furniture</option>
+                                    <option>Books</option>
+                                    <option>Sports</option>
+                                    <option>Home & Garden</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Condition *</label>
+                                <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                                    <option value="">Select Condition</option>
+                                    <option>Like New</option>
+                                    <option>Excellent</option>
+                                    <option>Good</option>
+                                    <option>Fair</option>
+                                </select>
+                            </div>
+                            
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Description *</label>
+                                <textarea rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required></textarea>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Asking Price (KSh) *</label>
+                                <input type="number" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Your Phone *</label>
+                                <input type="tel" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                            </div>
+                            
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Upload Images *</label>
+                                <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                                    <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2"></i>
+                                    <p class="text-gray-600">Drag and drop images here or click to browse</p>
+                                    <input type="file" multiple accept="image/*" class="hidden">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 flex space-x-4">
+                            <button type="button" onclick="hideSellForm()" class="flex-1 bg-gray-200 text-gray-800 py-3 rounded-lg hover:bg-gray-300 transition">
+                                Cancel
+                            </button>
+                            <button type="submit" class="flex-1 bg-primary text-white py-3 rounded-lg hover:bg-primary/90 transition">
+                                Submit Item
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-xl max-w-md w-full">
+                <div class="p-6 border-b border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xl font-semibold text-gray-900">Admin Login</h3>
+                        <button onclick="hideAdminLogin()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <form id="adminLoginForm">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Admin Email</label>
+                                <input type="email" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                                <input type="password" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" onclick="showAdminDashboard()" class="w-full bg-secondary text-white py-3 rounded-lg hover:bg-secondary/90 transition font-medium mt-6">
+                            Login to Admin Portal
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="hidden">
+        <!-- Admin Navigation -->
+        <nav class="bg-gray-900 text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center">
+                        <h1 class="text-xl font-bold">Kamkunji Ndogo Admin</h1>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <span class="text-sm text-gray-300">Welcome, Admin</span>
+                        <button onclick="showMainSite()" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition">
+                            Back to Site
+                        </button>
+                        <button onclick="logout()" class="text-gray-300 hover:text-white">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Admin Sidebar -->
+        <div class="flex">
+            <aside class="w-64 bg-gray-800 text-white min-h-screen">
+                <nav class="p-4">
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="showAdminSection('dashboard')" class="block p-3 rounded-lg hover:bg-gray-700 admin-nav-item active"><i class="fas fa-tachometer-alt mr-2"></i> Dashboard</a></li>
+                        <li><a href="#" onclick="showAdminSection('products')" class="block p-3 rounded-lg hover:bg-gray-700 admin-nav-item"><i class="fas fa-box mr-2"></i> Products</a></li>
+                        <li><a href="#" onclick="showAdminSection('orders')" class="block p-3 rounded-lg hover:bg-gray-700 admin-nav-item"><i class="fas fa-shopping-cart mr-2"></i> Orders</a></li>
+                        <li><a href="#" onclick="showAdminSection('submissions')" class="block p-3 rounded-lg hover:bg-gray-700 admin-nav-item"><i class="fas fa-plus-circle mr-2"></i> Item Submissions</a></li>
+                        <li><a href="#" onclick="showAdminSection('reports')" class="block p-3 rounded-lg hover:bg-gray-700 admin-nav-item"><i class="fas fa-chart-bar mr-2"></i> Reports</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Admin Main Content -->
+            <main class="flex-1 bg-gray-50 p-8">
+                <!-- Dashboard Section -->
+                <div id="adminDashboardSection" class="admin-section">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Dashboard Overview</h2>
+                    
+                    <!-- Stats Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white rounded-xl shadow p-6">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-box text-2xl text-primary"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">Total Products</p>
+                                    <p class="text-2xl font-semibold text-gray-900" data-bind="stats.totalProducts">156</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow p-6">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-shopping-cart text-2xl text-green-600"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">Total Orders</p>
+                                    <p class="text-2xl font-semibold text-gray-900" data-bind="stats.totalOrders">89</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow p-6">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-dollar-sign text-2xl text-accent"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">Revenue</p>
+                                    <p class="text-2xl font-semibold text-gray-900" data-bind="stats.revenue">KSh 245,600</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow p-6">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-clock text-2xl text-secondary"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">Pending Items</p>
+                                    <p class="text-2xl font-semibold text-gray-900" data-bind="stats.pendingItems">12</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="bg-white rounded-xl shadow">
+                            <div class="p-6 border-b border-gray-200">
+                                <h3 class="text-lg font-semibold text-gray-900">Recent Orders</h3>
+                            </div>
+                            <div class="p-6">
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="font-medium text-gray-900" data-bind="order.customerName">John Doe</p>
+                                            <p class="text-sm text-gray-600" data-bind="order.item">iPhone 12 Pro</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="font-medium text-gray-900" data-bind="order.amount">KSh 45,000</p>
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                                Paid
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow">
+                            <div class="p-6 border-b border-gray-200">
+                                <h3 class="text-lg font-semibold text-gray-900">Low Stock Alerts</h3>
+                            </div>
+                            <div class="p-6">
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="font-medium text-gray-900" data-bind="product.name">Vintage Leather Armchair</p>
+                                            <p class="text-sm text-gray-600">Furniture</p>
+                                        </div>
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800" data-bind="product.stock">
+                                            2 left
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Section -->
+                <div id="adminProductsSection" class="admin-section hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-900">Products Management</h2>
+                        <button onclick="showAddProduct()" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary/90 transition">
+                            <i class="fas fa-plus mr-2"></i> Add Product
+                        </button>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow overflow-hidden">
+                        <table class="min-w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Product</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Stock</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <!-- Sample product image in admin table -->
+                                            <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100" alt="Product" class="h-10 w-10 rounded-lg object-cover">
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900" data-bind="product.title">iPhone 12 Pro</div>
+                                                <div class="text-sm text-gray-500" data-bind="product.condition">Excellent</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" data-bind="product.category">Electronics</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" data-bind="product.price">KSh 45,000</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" data-bind="product.stock">5</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            Active
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <button class="text-primary hover:text-primary/80 mr-3">Edit</button>
+                                        <button class="text-red-600 hover:text-red-800">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Orders Section -->
+                <div id="adminOrdersSection" class="admin-section hidden">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Orders Management</h2>
+                    
+                    <div class="bg-white rounded-xl shadow overflow-hidden">
+                        <table class="min-w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Order ID</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Customer</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Items</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900" data-bind="order.id">#KN001</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900" data-bind="order.customerName">John Doe</div>
+                                        <div class="text-sm text-gray-500" data-bind="order.customerEmail">john@example.com</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" data-bind="order.itemCount">2 items</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" data-bind="order.total">KSh 57,500</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                            Processing
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <button class="text-primary hover:text-primary/80 mr-3">View</button>
+                                        <button class="text-green-600 hover:text-green-800">Fulfill</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Item Submissions Section -->
+                <div id="adminSubmissionsSection" class="admin-section hidden">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Item Submissions</h2>
+                    
+                    <div class="bg-white rounded-xl shadow overflow-hidden">
+                        <table class="min-w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Item</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Submitter</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900" data-bind="submission.title">MacBook Pro 2020</div>
+                                        <div class="text-sm text-gray-500" data-bind="submission.condition">Good condition</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900" data-bind="submission.submitterName">Jane Smith</div>
+                                        <div class="text-sm text-gray-500" data-bind="submission.submitterPhone">+254 700 123456</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" data-bind="submission.category">Electronics</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" data-bind="submission.price">KSh 85,000</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                            Pending
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <button class="text-green-600 hover:text-green-800 mr-3">Approve</button>
+                                        <button class="text-red-600 hover:text-red-800">Reject</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Reports Section -->
+                <div id="adminReportsSection" class="admin-section hidden">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Sales Reports</h2>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="bg-white rounded-xl shadow p-6">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Top Selling Categories</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-700">Electronics</span>
+                                    <div class="flex items-center">
+                                        <div class="w-32 bg-gray-200 rounded-full h-2 mr-3">
+                                            <div class="bg-primary h-2 rounded-full" style="width: 85%"></div>
+                                        </div>
+                                        <span class="text-sm text-gray-600">85%</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-700">Fashion</span>
+                                    <div class="flex items-center">
+                                        <div class="w-32 bg-gray-200 rounded-full h-2 mr-3">
+                                            <div class="bg-primary h-2 rounded-full" style="width: 65%"></div>
+                                        </div>
+                                        <span class="text-sm text-gray-600">65%</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-700">Furniture</span>
+                                    <div class="flex items-center">
+                                        <div class="w-32 bg-gray-200 rounded-full h-2 mr-3">
+                                            <div class="bg-primary h-2 rounded-full" style="width: 45%"></div>
+                                        </div>
+                                        <span class="text-sm text-gray-600">45%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow p-6">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Revenue Trend</h3>
+                            <div class="text-center py-8 text-gray-500">
+                                <!-- Chart placeholder -->
+                                <i class="fas fa-chart-line text-4xl mb-4"></i>
+                                <p>Chart integration pending</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">Kamkunji Ndogo</h3>
+                    <p class="text-gray-400">Your trusted marketplace for second-hand items. Quality goods at unbeatable prices.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Categories</a></li>
+                        <li><a href="#" class="hover:text-white transition">Sell Your Item</a></li>
+                        <li><a href="#" class="hover:text-white transition">How It Works</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Categories</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Electronics</a></li>
+                        <li><a href="#" class="hover:text-white transition">Fashion</a></li>
+                        <li><a href="#" class="hover:text-white transition">Furniture</a></li>
+                        <li><a href="#" class="hover:text-white transition">Books</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-phone mr-2"></i> +254 700 123456</li>
+                        <li><i class="fas fa-envelope mr-2"></i> info@kamkunjindogo.com</li>
+                        <li><i class="fab fa-whatsapp mr-2"></i> WhatsApp Support</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Kamkunji Ndogo. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for UI interactions (no business logic)
+        (function() {
+            let isAuthModalVisible = false;
+            let authMode = 'login';
+            let currentAdminSection = 'dashboard';
+
+            // Mobile menu toggle
+            window.toggleMobileMenu = function() {
+                const menu = document.getElementById('mobileMenu');
+                menu.classList.toggle('hidden');
+            };
+
+            // Cart modal functions
+            window.showCart = function() {
+                document.getElementById('cartModal').classList.remove('hidden');
+            };
+
+            window.hideCart = function() {
+                document.getElementById('cartModal').classList.add('hidden');
+            };
+
+            // Auth modal functions
+            window.showAuth = function(mode = 'login') {
+                authMode = mode;
+                updateAuthModal();
+                document.getElementById('authModal').classList.remove('hidden');
+                isAuthModalVisible = true;
+            };
+
+            window.hideAuth = function() {
+                document.getElementById('authModal').classList.add('hidden');
+                isAuthModalVisible = false;
+            };
+
+            window.toggleAuthMode = function() {
+                authMode = authMode === 'login' ? 'register' : 'login';
+                updateAuthModal();
+            };
+
+            function updateAuthModal() {
+                const title = document.getElementById('authTitle');
+                const buttonText = document.getElementById('authButtonText');
+                const toggleText = document.getElementById('authToggleText');
+                const loginFields = document.getElementById('loginFields');
+                const registerFields = document.getElementById('registerFields');
+
+                if (authMode === 'login') {
+                    title.textContent = 'Login';
+                    buttonText.textContent = 'Login';
+                    toggleText.textContent = "Don't have an account? Register";
+                    loginFields.classList.remove('hidden');
+                    registerFields.classList.add('hidden');
+                } else {
+                    title.textContent = 'Register';
+                    buttonText.textContent = 'Register';
+                    toggleText.textContent = 'Already have an account? Login';
+                    loginFields.classList.add('hidden');
+                    registerFields.classList.remove('hidden');
+                }
+            }
+
+            // Sell item modal functions
+            window.showSellForm = function() {
+                document.getElementById('sellModal').classList.remove('hidden');
+            };
+
+            window.hideSellForm = function() {
+                document.getElementById('sellModal').classList.add('hidden');
+            };
+
+            // Admin functions
+            window.showAdminLogin = function() {
+                document.getElementById('adminLoginModal').classList.remove('hidden');
+            };
+
+            window.hideAdminLogin = function() {
+                document.getElementById('adminLoginModal').classList.add('hidden');
+            };
+
+            window.showAdminDashboard = function() {
+                // TODO: Implement admin authentication
+                document.getElementById('adminLoginModal').classList.add('hidden');
+                document.getElementById('mainContent').classList.add('hidden');
+                document.getElementById('adminDashboard').classList.remove('hidden');
+                document.querySelector('footer').style.display = 'none';
+            };
+
+            window.showMainSite = function() {
+                document.getElementById('adminDashboard').classList.add('hidden');
+                document.getElementById('mainContent').classList.remove('hidden');
+                document.querySelector('footer').style.display = 'block';
+            };
+
+            window.showAdminSection = function(section) {
+                // Hide all admin sections
+                document.querySelectorAll('.admin-section').forEach(el => {
+                    el.classList.add('hidden');
+                });
+                
+                // Show selected section
+                document.getElementById('admin' + section.charAt(0).toUpperCase() + section.slice(1) + 'Section').classList.remove('hidden');
+                
+                // Update navigation
+                document.querySelectorAll('.admin-nav-item').forEach(el => {
+                    el.classList.remove('active', 'bg-gray-700');
+                });
+                event.target.classList.add('active', 'bg-gray-700');
+                
+                currentAdminSection = section;
+            };
+
+            window.logout = function() {
+                // TODO: Implement logout logic
+                showMainSite();
+            };
+
+            // Product interaction functions
+            window.addToCart = function(productId) {
+                // TODO: Implement add to cart functionality
+                console.log('Adding product', productId, 'to cart');
+                // Show visual feedback
+                alert('Item added to cart!');
+            };
+
+            window.orderWhatsApp = function(productId) {
+                // TODO: Generate WhatsApp URL with product details
+                const message = encodeURIComponent('Hi! I\'m interested in this product from Kamkunji Ndogo');
+                const phoneNumber = '254700123456'; // Admin's WhatsApp number
+                const url = `https://wa.me/${phoneNumber}?text=${message}`;
+                window.open(url, '_blank');
+            };
+
+            window.showCheckout = function() {
+                // TODO: Implement checkout flow
+                hideCart();
+                alert('Checkout functionality will be implemented with payment integration');
+            };
+
+            window.showAddProduct = function() {
+                // TODO: Show add product modal
+                alert('Add product functionality will be implemented');
+            };
+
+            // Form submission handlers
+            document.getElementById('authForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                // TODO: Implement authentication logic
+                console.log('Auth form submitted');
+                hideAuth();
+            });
+
+            document.getElementById('sellForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                // TODO: Implement item submission logic
+                console.log('Sell form submitted');
+                alert('Thank you! Your item has been submitted for review.');
+                hideSellForm();
+            });
+
+            document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Form submission handled by showAdminDashboard function
+            });
+
+            // Close modals when clicking outside
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('fixed') && e.target.classList.contains('inset-0')) {
+                    if (e.target.id === 'cartModal') hideCart();
+                    if (e.target.id === 'authModal') hideAuth();
+                    if (e.target.id === 'sellModal') hideSellForm();
+                    if (e.target.id === 'adminLoginModal') hideAdminLogin();
+                }
+            });
+
+        })();
+    </script>
+</body>
+</html>
