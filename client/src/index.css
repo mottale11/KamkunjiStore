@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(20, 14.3%, 4.1%);
+  --muted: hsl(60, 4.8%, 95.9%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14.3%, 4.1%);
+  --border: hsl(20, 5.9%, 90%);
+  --input: hsl(20, 5.9%, 90%);
+  --primary: hsl(160, 100%, 20%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(0, 84.2%, 60.2%);
+  --secondary-foreground: hsl(60, 9.1%, 97.8%);
+  --accent: hsl(43, 96%, 56%);
+  --accent-foreground: hsl(24, 9.8%, 10%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(20, 14.3%, 4.1%);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(160, 100%, 20%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* Custom utility classes for Kamkunji Ndogo */
+.gradient-primary {
+  background: linear-gradient(135deg, hsl(160, 100%, 20%) 0%, hsl(156, 73%, 30%) 100%);
+}
+
+.gradient-accent {
+  background: linear-gradient(135deg, hsl(43, 96%, 56%) 0%, hsl(38, 92%, 50%) 100%);
+}
+
+.text-shadow {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card-hover {
+  transition: all 0.2s ease-in-out;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Animation for loading states */
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* WhatsApp green color for buttons */
+.bg-whatsapp {
+  background-color: hsl(142, 70%, 49%);
+}
+
+.bg-whatsapp:hover {
+  background-color: hsl(142, 70%, 45%);
+}
+
+/* Product image container styling */
+.product-image {
+  background: linear-gradient(135deg, hsl(0, 0%, 98%) 0%, hsl(0, 0%, 95%) 100%);
+}
+
+/* Category card styling */
+.category-card {
+  background: linear-gradient(135deg, hsl(0, 0%, 100%) 0%, hsl(0, 0%, 98%) 100%);
+  border: 1px solid hsl(0, 0%, 94%);
+}
+
+.category-card:hover {
+  border-color: hsl(160, 100%, 20%);
+  background: linear-gradient(135deg, hsl(160, 100%, 98%) 0%, hsl(160, 100%, 96%) 100%);
+}
+
+/* Admin dashboard styling */
+.admin-sidebar {
+  background: linear-gradient(180deg, hsl(220, 13%, 18%) 0%, hsl(220, 13%, 13%) 100%);
+}
+
+.admin-nav-active {
+  background: linear-gradient(90deg, hsl(160, 100%, 20%) 0%, hsl(156, 73%, 30%) 100%);
+}
+
+/* Responsive grid utilities */
+.grid-responsive {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.grid-categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .grid-categories {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* Product status badges */
+.status-in-stock {
+  background-color: hsl(142, 76%, 90%);
+  color: hsl(142, 76%, 30%);
+}
+
+.status-low-stock {
+  background-color: hsl(43, 96%, 90%);
+  color: hsl(43, 96%, 35%);
+}
+
+.status-out-of-stock {
+  background-color: hsl(0, 84%, 90%);
+  color: hsl(0, 84%, 40%);
+}
+
+/* Search and filter styling */
+.search-container {
+  background: linear-gradient(135deg, hsl(0, 0%, 100%) 0%, hsl(0, 0%, 98%) 100%);
+  border: 2px solid hsl(0, 0%, 90%);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.search-container:focus-within {
+  border-color: hsl(160, 100%, 20%);
+  box-shadow: 0 0 0 3px hsla(160, 100%, 20%, 0.1);
+}
