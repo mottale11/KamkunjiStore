@@ -53,17 +53,29 @@ export default function Checkout() {
     },
     onSuccess: (order) => {
       toast({
-        title: "Order Placed!",
-        description: `Order ${order.orderNumber} has been created successfully.`,
+        title: "Order Created!",
+        description: `Redirecting to payment for order ${order.orderNumber}...`,
       });
       
       // Clear cart
       queryClient.invalidateQueries({ queryKey: ["/api/cart"] });
       
-      // Redirect to success page or order confirmation
+      // Create payment intent and redirect to payment page
       setTimeout(() => {
-        window.location.href = "/";
-      }, 2000);
+        // In a real implementation, this would create a payment intent
+        // and redirect to Stripe checkout or custom payment page
+        const paymentData = {
+          orderId: order.id,
+          amount: total,
+          method: paymentMethod
+        };
+        
+        // Store payment data in sessionStorage for payment page
+        sessionStorage.setItem('pendingPayment', JSON.stringify(paymentData));
+        
+        // Redirect to payment processing page
+        window.location.href = `/payment?order=${order.id}&amount=${total}&method=${paymentMethod}`;
+      }, 1000);
     },
     onError: (error) => {
       if (isUnauthorizedError(error)) {
@@ -331,7 +343,7 @@ export default function Checkout() {
                       className="w-full"
                       disabled={createOrderMutation.isPending}
                     >
-                      {createOrderMutation.isPending ? "Processing..." : "Place Order"}
+                      {createOrderMutation.isPending ? "Processing..." : "Proceed to Payment"}
                     </Button>
                   </div>
                 </CardContent>

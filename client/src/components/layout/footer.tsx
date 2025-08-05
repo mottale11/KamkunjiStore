@@ -21,13 +21,19 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <span className="hover:text-white transition cursor-pointer">Sell Your Item</span>
+                <Link href="/sell">
+                  <span className="hover:text-white transition cursor-pointer">Sell Your Item</span>
+                </Link>
               </li>
               <li>
-                <span className="hover:text-white transition cursor-pointer">How It Works</span>
+                <Link href="/how-it-works">
+                  <span className="hover:text-white transition cursor-pointer">How It Works</span>
+                </Link>
               </li>
               <li>
-                <span className="hover:text-white transition cursor-pointer">Contact Us</span>
+                <Link href="/contact">
+                  <span className="hover:text-white transition cursor-pointer">Contact Us</span>
+                </Link>
               </li>
             </ul>
           </div>
@@ -36,16 +42,24 @@ export default function Footer() {
             <h4 className="font-semibold mb-4">Categories</h4>
             <ul className="space-y-2 text-gray-400">
               <li>
-                <span className="hover:text-white transition cursor-pointer">Electronics</span>
+                <Link href="/products?category=electronics">
+                  <span className="hover:text-white transition cursor-pointer">Electronics</span>
+                </Link>
               </li>
               <li>
-                <span className="hover:text-white transition cursor-pointer">Fashion</span>
+                <Link href="/products?category=fashion">
+                  <span className="hover:text-white transition cursor-pointer">Fashion</span>
+                </Link>
               </li>
               <li>
-                <span className="hover:text-white transition cursor-pointer">Furniture</span>
+                <Link href="/products?category=furniture">
+                  <span className="hover:text-white transition cursor-pointer">Furniture</span>
+                </Link>
               </li>
               <li>
-                <span className="hover:text-white transition cursor-pointer">Books</span>
+                <Link href="/products?category=books">
+                  <span className="hover:text-white transition cursor-pointer">Books</span>
+                </Link>
               </li>
             </ul>
           </div>

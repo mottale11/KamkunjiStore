@@ -110,8 +110,24 @@ export default function AdminLogin() {
               </Button>
             </form>
             
-            <div className="mt-6 text-center">
-              <p className="text-sm text-gray-500">
+            <div className="mt-6 text-center space-y-4">
+              <div className="border-t pt-4">
+                <p className="text-sm text-gray-600 mb-3">
+                  Need admin access?
+                </p>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    // In a real app, this would lead to an admin registration form
+                    alert("Please contact support to request admin access: info@kamkunjindogo.com");
+                  }}
+                >
+                  Request Admin Access
+                </Button>
+              </div>
+              
+              <p className="text-xs text-gray-500">
                 This is a secure admin area. Authorized personnel only.
               </p>
             </div>

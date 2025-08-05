@@ -78,6 +78,28 @@ export default function Landing() {
               </Button>
             </div>
           </div>
+
+          {/* Signup Call to Action */}
+          <div className="mt-8 text-center">
+            <p className="text-lg mb-4 opacity-90">New to Kamkunji Ndogo?</p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button
+                onClick={() => window.location.href = "/api/login"}
+                size="lg"
+                className="bg-white text-primary hover:bg-gray-100 font-semibold px-8 py-3"
+              >
+                Sign Up to Start Shopping
+              </Button>
+              <Button
+                onClick={() => window.location.href = "/api/login"}
+                size="lg"
+                variant="outline"
+                className="border-white text-white hover:bg-white hover:text-primary"
+              >
+                Login
+              </Button>
+            </div>
+          </div>
         </div>
       </section>
 

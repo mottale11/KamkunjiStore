@@ -45,12 +45,21 @@ export default function Navbar() {
                   Products
                 </span>
               </Link>
-              <span className="text-gray-700 hover:text-primary transition cursor-pointer">
-                Categories
-              </span>
-              <span className="text-gray-700 hover:text-primary transition cursor-pointer">
-                Contact
-              </span>
+              <Link href="/categories">
+                <span className="text-gray-700 hover:text-primary transition cursor-pointer">
+                  Categories
+                </span>
+              </Link>
+              <Link href="/sell">
+                <span className="text-primary font-medium hover:text-primary/80 transition cursor-pointer">
+                  Sell Item
+                </span>
+              </Link>
+              <Link href="/contact">
+                <span className="text-gray-700 hover:text-primary transition cursor-pointer">
+                  Contact
+                </span>
+              </Link>
             </div>
             
             {/* Actions */}
@@ -99,13 +108,22 @@ export default function Navbar() {
                   </Button>
                 </div>
               ) : (
-                <Button
-                  onClick={() => window.location.href = "/api/login"}
-                  className="bg-primary hover:bg-primary/90"
-                  size="sm"
-                >
-                  Login
-                </Button>
+                <div className="flex items-center gap-2">
+                  <Button
+                    onClick={() => window.location.href = "/api/login"}
+                    variant="outline"
+                    size="sm"
+                  >
+                    Login
+                  </Button>
+                  <Button
+                    onClick={() => window.location.href = "/api/login"}
+                    className="bg-primary hover:bg-primary/90"
+                    size="sm"
+                  >
+                    Sign Up
+                  </Button>
+                </div>
               )}
               
               {/* Admin Link */}
@@ -138,8 +156,15 @@ export default function Navbar() {
               <Link href="/products">
                 <div className="block py-2 text-gray-700 cursor-pointer">Products</div>
               </Link>
-              <div className="block py-2 text-gray-700 cursor-pointer">Categories</div>
-              <div className="block py-2 text-gray-700 cursor-pointer">Contact</div>
+              <Link href="/categories">
+                <div className="block py-2 text-gray-700 cursor-pointer">Categories</div>
+              </Link>
+              <Link href="/sell">
+                <div className="block py-2 text-primary font-medium cursor-pointer">Sell Item</div>
+              </Link>
+              <Link href="/contact">
+                <div className="block py-2 text-gray-700 cursor-pointer">Contact</div>
+              </Link>
             </div>
           </div>
         )}
